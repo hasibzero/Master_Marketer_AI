@@ -4,19 +4,6 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarSeparator,
-  SidebarTrigger,
-  SidebarProvider,
-  SidebarHeader,
-  SidebarFooter,
-} from "@/components/ui/sidebar";
-import {
   LayoutDashboard,
   Building2,
   Search,
@@ -50,52 +37,43 @@ export function WorkspaceLayout() {
   const pathname = usePathname();
 
   return (
-    <SidebarProvider>
-      <Sidebar className="h-full">
-        <SidebarTrigger />
-        <SidebarContent className="h-full flex flex-col">
-          <SidebarHeader className="px-4 py-3">
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">
-                A
-              </div>
-              <span className="font-semibold tracking-tight">AdPilot</span>
-            </div>
-          </SidebarHeader>
-          <SidebarGroup className="flex-1 overflow-y-auto">
-            <SidebarMenu>
-              {navigation.map((item) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
-                return (
-                  <SidebarMenuItem key={item.name} className="mb-2">
-                    <SidebarMenuButton asChild isActive={isActive}>
-                      <Link href={item.href} className="w-full">
-                        <div className="flex items-center gap-3 px-3 py-1.5 rounded-md">
-                          <Icon className="h-4 w-4 shrink-0" />
-                          <span className="text-sm font-medium truncate">
-                            {item.name}
-                          </span>
-                        </div>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroup>
-          <SidebarSeparator />
-          <SidebarFooter className="px-4 py-3">
-            <div className="flex items-center gap-3 px-2">
-              <Users className="h-4 w-4 shrink-0" />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium truncate">Workspace</p>
-              </div>
-            </div>
-          </SidebarFooter>
-        </SidebarContent>
-      </Sidebar>
-    </SidebarProvider>
+    <aside className="hidden w-64 flex-shrink-0 border-r border-border bg-background md:flex flex-col h-full">
+      <div className="flex items-center gap-2 px-4 py-3">
+        <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">
+          A
+        </div>
+        <span className="font-semibold tracking-tight">AdPilot</span>
+      </div>
+      <nav className="flex-1 overflow-y-auto px-2 py-2 space-y-1">
+        {navigation.map((item) => {
+          const Icon = item.icon;
+          const isActive = pathname === item.href;
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                isActive
+                  ? "bg-primary text-primary-foreground"
+                  : "text-sidebar-foreground hover:bg-accent hover:text-sidebar-accent-foreground"
+              )}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{item.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="px-4 py-3 border-t border-border">
+        <div className="flex items-center gap-3">
+          <Users className="h-4 w-4 shrink-0" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium truncate">Workspace</p>
+          </div>
+        </div>
+      </div>
+    </aside>
   );
 }
 
@@ -110,4 +88,8 @@ export function DashboardShell({
       <main className="flex-1 overflow-y-auto p-6 bg-background">{children}</main>
     </div>
   );
+}
+
+function cn(...classes: (string | boolean | undefined)[]) {
+  return classes.filter(Boolean).join(" ");
 }
