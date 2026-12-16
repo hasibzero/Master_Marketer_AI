@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
@@ -15,6 +14,7 @@ import {
   SidebarTrigger,
   SidebarProvider,
   SidebarHeader,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -51,9 +51,9 @@ export function WorkspaceLayout() {
 
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar className="h-full">
         <SidebarTrigger />
-        <SidebarContent>
+        <SidebarContent className="h-full flex flex-col">
           <SidebarHeader className="px-4 py-3">
             <div className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">
@@ -62,7 +62,7 @@ export function WorkspaceLayout() {
               <span className="font-semibold tracking-tight">AdPilot</span>
             </div>
           </SidebarHeader>
-          <SidebarGroup>
+          <SidebarGroup className="flex-1 overflow-y-auto">
             <SidebarMenu>
               {navigation.map((item) => {
                 const Icon = item.icon;
@@ -105,7 +105,7 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full bg-background">
       <WorkspaceLayout />
       <main className="flex-1 overflow-y-auto p-6 bg-background">{children}</main>
     </div>
