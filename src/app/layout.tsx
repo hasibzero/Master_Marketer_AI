@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-screen flex flex-col h-full">
         <SupabaseProvider>{children}</SupabaseProvider>
       </body>
     </html>
